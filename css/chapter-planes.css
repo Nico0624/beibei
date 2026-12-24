@@ -1,0 +1,15 @@
+/* 片层切换 (layer plane switching) — #archive → #ten-years 之间的整屏平面交接。
+   JS 打开 html[data-planes="on"] 时，常驻 canvas 接管这两章的背景；
+   关闭时（无 JS / 减少动态）保留原本各自的不透明底色。 */
+.gl-planes { display: none; }
+html[data-planes="on"] .gl-planes { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.gl-planes canvas { display: block; width: 100%; height: 100%; visibility: hidden; }
+html[data-planes="on"] .archive-chapter,
+html[data-planes="on"] .ending { background: transparent; }
+html[data-planes="on"] #main > .archive-chapter,
+html[data-planes="on"] #main > .ending { position: relative; z-index: 1; }
+html[data-planes="on"] .site-footer { position: relative; z-index: 2; }
+.gl-change-track { height: 0; margin: 0; padding: 0; pointer-events: none; }
+html[data-motion="reduced"] .gl-planes { display: none !important; }
+html[data-motion="reduced"] .archive-chapter { background: var(--charcoal); }
+html[data-motion="reduced"] .ending { background: var(--brown); }

@@ -1,0 +1,56 @@
+{
+  "stage": "Editorial titles, shared active contours, home-page DomeGallery, autoplay, and track-driven reveals",
+  "editorialPorts": {
+    "标题2": "js/reused/tech-heading.js: original canvas glyph, outline, and metrics-fill engine; edited to use native DOM and site settings",
+    "滚动标题": "js/editorial.js: measured wrap and reversible scroll velocity; background headings in Growth and A Day",
+    "标题1 and 正文2": "js/editorial.js: quiet variants of line flip and cubic rise; not every text uses the same motion",
+    "目录": "js/menu.js: original distance falloff and per-row interpolation, plus path-driven initial reveal",
+    "Loader": "assets/web/paw-outline.svg: vector trace from the supplied reference; mirrored marks and moving strokes, no display text"
+  },
+  "contentPolicy": "Only user-provided AI portraits in Opening and Growth. Four temporary photos originally drawn from the F drive were removed from the website and no gallery photos or suggested ages are invented.",
+  "portraitSources": {
+    "opening": "Desktop/2.5d图片/EC8847152FD0ACFE5DCD936D6F0066EA.png (single stable portrait plus independently moving contour background)",
+    "growth": ["B45E7A20C2EF4AC6B5324F844AE97337.png", "3B455C60FB3C28570EE4B5EF7C24AD88.png", "5843621E199F6B634065AAB0087D9510.png"]
+  },
+  "reused": [
+    { "source": "C:/网页素材库/loader/vendor/gsap.min.js", "file": "vendor/gsap.min.js", "function": "GSAP 3.13.0 animation engine", "dependencies": [], "integration": "Opening, Loader, Menu", "modifications": "None; one local copy" },
+    { "source": "C:/网页素材库/loader/vendor/ScrollTrigger.min.js", "file": "vendor/ScrollTrigger.min.js", "function": "GSAP ScrollTrigger 3.13.0 scroll binding", "dependencies": ["GSAP"], "integration": "Opening scale and optional photo parallax", "modifications": "None; one local copy" },
+    { "source": "C:/网页素材库/loader/ln-intro.js", "file": "js/reused/ln-intro.js", "function": "Loader curtain exit, oval title reveal, navigation entrance", "dependencies": ["GSAP", "ScrollTrigger"], "integration": "js/core.js Loader", "modifications": "Source unchanged. Page wrapper adds automatic or click entry, idempotence, reduced-motion, animation timeout, exception handling and missing-dependency fallbacks. No fluorescent text reveal is enabled." },
+    { "source": "C:/网页素材库/modules/contour-background.js", "file": "js/reused/contour-background.js", "function": "Two-pass native WebGL simplex contour background", "dependencies": ["WebGL"], "integration": "Shared home contour field and separately tinted Menu", "modifications": "Preserve noise and pointer flow, enable subtle color separation and interpolate paper, field and outline at chapter boundaries; exclude Archive and Ten Years. GPU budget and visibility controls remain." },
+    { "source": "C:/网页素材库/modules/nav-theme.js", "file": "js/reused/nav-theme.js", "function": "Theme switching by scroll section", "dependencies": [], "integration": "Home header", "modifications": "Fix selector-as-attribute read using themeAttribute; choose the section beneath the header instead of the nearest future section; retain 200ms throttling with final-state reconciliation and timer cleanup. Palette provided by CSS." },
+    { "source": "C:/网页素材库/modules/mobile-breakpoints.js", "file": "js/reused/mobile-breakpoints.js", "function": "Viewport, browser and breakpoint helpers", "dependencies": [], "integration": "All three pages", "modifications": "Source unchanged; reloadOnCross disabled by configuration" },
+    { "source": "C:/网页素材库/modules/parallax-reveals.js", "file": "js/reused/parallax-reveals.js", "function": "Scroll-bound image movement, crop reveal and scaling", "dependencies": ["GSAP", "ScrollTrigger"], "integration": "Optional ending photo when a real photo is supplied", "modifications": "Original adapter also applies independent scrubbed vertical shifts to each Stories photograph, with per-frame travel and timeline cleanup. No empty placeholder is animated as a real photo." },
+    { "source": "C:/网页素材库/react-components/点赞效果/PulseHeart.jsx", "file": "js/reused/pulse-heart.js", "style": "css/pulse-heart.css", "function": "Original heart pulse and count-roll like button, native JS port", "dependencies": [], "integration": "All Stories buttons", "modifications": "User approved native-JS port. Preserve OUT/back/swellOf, 560ms pulse, 350ms digit roll, midpoint swap and rapid-toggle logic. Replace React hooks with DOM state and listeners. Reuse original CSS plus site tokens; use the existing site SVG heart instead of the icon package. Local 0/1 browser-only state, reduced-motion and hidden-page cleanup; no backend or fabricated global count." }
+  ],
+  "storiesTennis": { "source": "C:/网页素材库/tennis-demo/scroll-ball-tennis.js", "file": "js/reused/scroll-ball-tennis.js", "integration": "js/stories-timeline.js", "modifications": "SVG geometry and scroll mapping passed through path callback; retain original damped spring integrator and quaternion roller. No interactive throws, particles, after-trail or spotlight. Object-space fiber and wear shader, context teardown, reduced-motion and unsupported-WebGL fallbacks." },
+  "galleryPorts": [
+    { "source": "C:/网页素材库/react-components/图库效果/DomeGallery.jsx", "file": "js/reused/dome-gallery.js", "integration": "index.html#archive and js/archive.js; old URL forwards to home", "dependencies": [], "modifications": "Original staggered CSS 3D spherical geometry and damped drag mapped to Pointer Events; adds continuous scroll unfold, year filter and on-demand dialog viewer. Empty tiles never load stock images." },
+    { "source": "C:/网页素材库/react-components/十周年纪念画廊效果/FlexCarousel.jsx", "file": "js/reused/flex-carousel.js and js/reused/flex-carousel-shaders.js", "integration": "Ten Years via js/anniversary.js", "dependencies": ["WebGL2 with static fallback"], "modifications": "Original card and liquid-lens GLSL, modulo loop and critically damped spring adapted to native WebGL2 wrappers. No OGL or React runtime; no stock images. Autoplays only in view; interaction and reduced motion pause it. Graphic sample frames only until photos are specified." }
+  ],
+  "deferred": [
+    { "source": "C:/网页素材库/modules/smooth-scroll.js", "function": "Lenis/GSAP ticker adapter", "dependencies": ["Lenis (not found)", "GSAP", "ScrollTrigger"], "integration": "Future global smoothing", "modificationsNeeded": "Supply local Lenis 1.3 library. Current framework uses native browser scrolling." }
+  ],
+  "assetSlots": {
+    "originals": "assets/originals/",
+    "cutouts": "assets/cutouts/",
+    "aiReferences": "assets/ai-reference/",
+    "webImages": "assets/web/",
+    "galleryThumbnails": "assets/gallery/thumbnails/",
+    "galleryFullImages": "assets/gallery/full/",
+    "audio": "assets/audio/",
+    "fonts": "assets/fonts/"
+  },
+  "missing": ["Owner-supplied growth ages", "Story text, dates and final pairing with photos", "Day scene lineart/real photos/times/text", "Archive photo selections with confirmed dates/years", "Ending photo and letter", "Owner-selected audio", "Local Lenis library"],
+  "ownerConfirmed": { "openingBackground": "Existing contour background", "growthPngs": "Three updated desktop AI portraits explicitly requested for the composited growth visual; ages remain blank", "reactComponents": "User approved native-JS ports for all three, retaining original animation engines. PulseHeart, DomeGallery and FlexCarousel are integrated. Photo selections are pending." },
+  "validation": {
+    "staticChecks": "All website JS syntax, three-page local resource paths, cross-page anchors and unique IDs passed; no external runtime dependencies.",
+    "browserHarness": "WorkBuddy Browser: 34/34 DOM and state assertions passed. Includes Loader, growth, day scenes, keyboard event handling, quality, reduced motion, cross-page persistence, opening scale/reverse and header themes.",
+    "pulseHeartHarness": "13/13 browser state checks passed: three mounted stories, like/unlike and local persistence, original pulse start, midpoint swap and digit roll, transform cleanup, keyboard-style click, rapid toggles and 390px no overflow. OUT/back/swellOf expressions match the source.",
+    "responsiveWidths": "Home: 320,390,700,1100 CSS px; Menu and Archive: 320,390,1100 CSS px. No document horizontal overflow in iframe checks.",
+    "edge": "Actual home and independent Menu opened, viewed and navigation checked. Controlled Edge pages report hidden visibility; background WebGL and RAF are intentionally suspended. Not a full foreground GPU/performance certification.",
+    "portraitRevision": "14/14 in 1140px browser iframe: head/body layers, accessible icon navigation, 3 growth hover zones and placeholders, WebGL tennis quaternion change, node hold band and reverse mapping, no particle or trail canvas, independent photo parallax, no horizontal overflow and real photo in independent menu. Edge visual check on opening and menu.",
+    "galleryRevision": "15/15 in a foreground browser run; separate desktop visual verification of the final portrait and three visible silhouettes. Includes reversible opening crop; 3 ordered growth zones; F-drive trial photos removed; anniversary double-pass WebGL, arrows and keyboard, reduced motion fallback; page curtain navigation; 175 dome tiles, scroll opening and rotation, with photo count 0. Photo-populated state awaits user selection.",
+    "editorialRevision": "14/14 foreground desktop-viewport browser checks passed: two paw marks and no loader text, canvas heading, hidden year, renderable growth images, contour palette transition, scrolling titles, ball-gated story text, inline empty dome, anniversary autoplay and pause, contour-free ending, and menu palette/route. Local links, anchors, and 19 JavaScript files passed static checks.",
+    "iphone": "Not tested on a physical iPhone 17 Pro. iframe checks do not certify touch, audio or GPU performance."
+  }
+}

@@ -1,0 +1,28 @@
+:root {
+  --ivory: #eae5dc;
+  --brown: #382c27;
+  --charcoal: #292a2d;
+  --paper: #f1ede6;
+  --sand: #d8cebf;
+  --muted: #756a60;
+  --line: rgba(56, 44, 39, .22);
+  --on-dark: #eae5dc;
+  --line-dark: rgba(234, 229, 220, .22);
+  /* Replace only these three font stacks when the final fonts are chosen. */
+  --font-title: "Songti SC", "STSong", "Source Han Serif SC", "SimSun", serif;
+  --font-editorial: "Baskerville", "Georgia", "Times New Roman", serif;
+  --font-body: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-label: "Segoe UI", "Arial", sans-serif;
+  --gutter: clamp(24px, 5vw, 88px);
+  --header-height: 92px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --color--lime: #382c27;
+  --color--lime-off: #d8cebf;
+  --color--dark-green: #382c27;
+  --color--dark-green-tint-1: #756a60;
+  --color--black: #292a2d;
+  --color--white: #eae5dc;
+}
+@media (max-width: 700px) {
+  :root { --header-height: 76px; }
+}
