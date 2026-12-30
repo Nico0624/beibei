@@ -19,10 +19,39 @@
   const easeInOutCubic = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const maxScroll = () => Math.max(0, root.scrollHeight - innerHeight);
   const topOf = el => el.getBoundingClientRect().top + scrollY;
-  /* 每次实时读取，字体 / 图片 / 设置变化后自动保持准确。 */
+  /* 每次实时读取，字体 / 图片 / 设置变化后自动保持准确。
+     某章内容比视口高（小屏手机 / 横屏）时，在章底补一个停靠点，避免一划跳过没看完的内容。 */
+  const contentBottom = el => {
+    const box = el.getBoundingClientRect();
+    const kids = [...el.children].filter(n => n.offsetParent !== null && !n.matches('.background-type,dialog'));
+    const last = kids.length ? kids[kids.length - 1] : el;
+    return Math.min(box.bottom, last.getBoundingClientRect().bottom) + scrollY;
+  };
   const stops = () => {
-    const end = maxScroll();
-    return [topOf(day), topOf(archive), topOf(ten), end].map(v => Math.round(clamp(v, 0, end)));
+    const end = maxScroll(), vh = innerHeight;
+    const sections = [day, archive, ten];
+    const tops = sections.map(topOf);
+    const list = [];
+    tops.forEach((top, i) => {
+      list.push(top);
+      const next = i < tops.length - 1 ? tops[i + 1] : end;
+      if (i < tops.length - 1) {
+        if (contentBottom(sections[i]) - top > vh + 8) {
+          const bottomAligned = next - vh;
+          if (bottomAligned - top > 40) list.push(bottomAligned);
+        }
+      } else if (next - top > vh + 8) {
+        const n = Math.ceil((next - top) / vh);
+        for (let k = 1; k < n; k++) list.push(top + (next - top) * k / n);
+      }
+    });
+    list.push(end);
+    const out = [];
+    list.map(v => Math.round(clamp(v, 0, end))).sort((a, b) => a - b).forEach(v => {
+      if (!out.length || v - out[out.length - 1] > 40) out.push(v);
+    });
+    if (out.length > 1 && end - out[out.length - 1] <= 40) out[out.length - 1] = end;
+    return out;
   };
   const zoneStart = () => topOf(day) - innerHeight * .55;
   const nextStop = y => stops().find(s => s > y + 6) ?? null;
@@ -106,14 +135,17 @@
 
   function onTouchStart(event) {
     if (!active || animating || event.touches.length !== 1 || !inZone(scrollY)) { touch = null; return; }
-    touch = { y: event.touches[0].clientY, target: undefined, dir: 0, decided: false };
+    touch = { x: event.touches[0].clientX, y: event.touches[0].clientY, target: undefined, dir: 0, decided: false };
   }
   function onTouchMove(event) {
     if (!touch) return;
     if (event.touches.length !== 1) { touch = null; return; }
+    const dx = touch.x - event.touches[0].clientX;
     const dy = touch.y - event.touches[0].clientY;
     if (!touch.decided) {
       if (Math.abs(dy) < 10) return;
+      // 横向拖动（穹顶、画廊、成长三阶）优先交给它们自己，不触发翻页。
+      if (Math.abs(dx) > Math.abs(dy) * .9) { touch = null; return; }
       touch.decided = true;
       touch.dir = Math.sign(dy);
       touch.target = touch.dir > 0 ? nextStop(scrollY) : prevStop(scrollY);

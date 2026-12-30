@@ -13,8 +13,8 @@
   --font-editorial: "Baskerville", "Georgia", "Times New Roman", serif;
   --font-body: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
   --font-label: "Segoe UI", "Arial", sans-serif;
-  --gutter: clamp(24px, 5vw, 88px);
-  --header-height: 92px;
+  --gutter: max(clamp(24px, 5vw, 88px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --header-height: calc(92px + env(safe-area-inset-top, 0px));
   --ease: cubic-bezier(.22, 1, .36, 1);
   --color--lime: #382c27;
   --color--lime-off: #d8cebf;
@@ -24,5 +24,5 @@
   --color--white: #eae5dc;
 }
 @media (max-width: 700px) {
-  :root { --header-height: 76px; }
+  :root { --header-height: calc(76px + env(safe-area-inset-top, 0px)); }
 }

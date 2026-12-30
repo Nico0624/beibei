@@ -47,7 +47,7 @@ body[data-page="archive"] { background: var(--brown); color: var(--ivory); }
 .archive-return .arrow-link { font-size: 10px; }
 @media (max-width: 700px) {
   .archive-page { padding-top: 104px; padding-bottom: 44px; }
-  .archive-topline { font-size: 8px; margin-bottom: 38px; }
+  .archive-topline { font-size: 9px; margin-bottom: 38px; }
   .archive-heading-row { align-items: flex-start; flex-direction: column; gap: 24px; margin-bottom: 28px; }
   .archive-heading-row .chapter-heading { font-size: 86px; }
   .archive-heading-note { font-size: 10px; }
@@ -55,5 +55,5 @@ body[data-page="archive"] { background: var(--brown); color: var(--ivory); }
   .archive-arc { width: 125%; }
   .archive-arc:nth-child(2) { width: 170%; }
   .archive-stage-corner { font-size: 8px; left: 16px; right: 16px; gap: 20px; }
-  .archive-controls-note { font-size: 8px; }
+  .archive-controls-note { font-size: 9px; }
 }

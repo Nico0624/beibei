@@ -25,12 +25,12 @@ body[data-page="menu"] .menu-page, body[data-page="menu"] .site-footer { positio
 @media (max-width: 1000px) { .contents-layout { gap: 5vw; } .menu-title { font-size: 25px; } }
 @media (max-width: 700px) {
   .menu-page { padding-top: 104px; }
-  .menu-topline { font-size: 8px; margin-bottom: 26px; }
+  .menu-topline { font-size: 9px; margin-bottom: 26px; }
   .contents-layout { grid-template-columns: 1fr; gap: 34px; }
   .contents-heading { font-size: 65px; margin-bottom: 24px; }
   .menu-item { padding: 17px 0; gap: 10px; grid-template-columns: 25px 1fr 19px; }
   .menu-title { font-size: 27px; }
-  .menu-subtitle { font-size: 9px; }
+  .menu-subtitle { font-size: 10px; }
   .menu-photo-column { padding: 0; }
   .menu-photo { height: auto; aspect-ratio: 4/3; }
   .menu-page-note { line-height: 1.8; }

@@ -120,8 +120,8 @@ html[data-motion="reduced"] .opening, html[data-quality="minimal"] .opening { he
   .hero-orbit { inset: -12px 0 12px; }
   .hero-visual-caption { bottom: -22px; font-size: 8px; right: 4%; }
   .hero-bottom { bottom: 24px; }
-  .hero-edition, .scroll-cue { font-size: 8px; }
-  .chapter-divider { padding: 24px var(--gutter); font-size: 8px; }
+  .hero-edition, .scroll-cue { font-size: 9px; }
+  .chapter-divider { padding: 24px var(--gutter); font-size: 9px; }
   .growing, .stories, .day, .archive-invitation, .ending { padding: 54px var(--gutter) 66px; }
   .chapter-meta { font-size: 8px; padding-bottom: 18px; }
   .growth-layout { display: flex; flex-direction: column-reverse; gap: 38px; margin-top: 44px; align-items: stretch; }

@@ -27,7 +27,7 @@
     if (app.reduced || !window.gsap || !window.ScrollTrigger) { window.ScrollTrigger?.refresh(); return; }
     const compact = innerWidth <= 700;
     /* The sheet shrinks to a centred picture frame (not full screen) and Beibei is centred inside it. */
-    const inset = compact ? { x: 6, y: 10, round: 10 } : { x: 21, y: 11, round: 12 };
+    const inset = compact ? { x: 6, y: 18, round: 10 } : { x: 21, y: 11, round: 12 };
     const clip = `inset(${inset.y}% ${inset.x}% ${inset.y}% ${inset.x}% round ${inset.round}px)`;
     const fitScale = () => {
       const w = frame.clientWidth || innerWidth, h = frame.clientHeight || innerHeight;

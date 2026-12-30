@@ -99,10 +99,12 @@ html[data-motion="reduced"] .story-title { opacity:1; transform:none; }
 .story-ball-fallback::before,.story-ball-fallback::after { content: ''; position: absolute; width: 75%; height: 70%; border: 1px solid #ede8c6; border-radius: 50%; inset: -23% auto auto -5%; }
 .story-ball-fallback::after { inset: auto -14% -28% auto; }
 @media(max-width:700px) {
- .menu-link { width: 40px; height: 40px; }
+ .menu-link { width: 44px; height: 44px; }
  .hero-visual { inset: 0; }
  .hero-depth { width: min(146vw, 92svh); bottom: 7svh; }
- .hero-edition { font-size: 8px; }
+ .hero-edition { font-size: 9px; }
+ .loader-paws .paw-svg { width: clamp(104px, 30vw, 140px); }
+ .loader-paws .paw-front { margin-left: clamp(-54px, -14vw, -34px); }
  .growth-layout { display: grid; }
  .growth-visual { height: auto; margin-bottom: 0; }
  .growth-window { height: clamp(270px, 83vw, 490px); }
