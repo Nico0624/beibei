@@ -5,7 +5,7 @@ body[data-page='home'] #site,body[data-page='menu'] .menu-page,body[data-page='m
 .site-contours,.menu-background { position:fixed; inset:0; width:100%; height:100%; display:block; opacity:.92; pointer-events:none; z-index:0; }
 body[data-page='menu'] { background-image:none; }
 @media (max-width:530px){.menu-item{--menu-shift:9px;}}
-body[data-page='home'] .opening,body[data-page='home'] .stories,body[data-page='home'] .day,body[data-page='home'] .growing,body[data-page='home'] .chapter-divider { background:transparent; }
+body[data-page='home'] .opening,body[data-page='home'] .stories,body[data-page='home'] .day,body[data-page='home'] .growing,body[data-page='home'] .badge,body[data-page='home'] .chapter-divider { background:transparent; }
 .opening-sticky { background:transparent; }
 /* The header is transparent now, so it flips to ivory icons as soon as the opening backdrop darkens past mid-tone. */
 .nav-tone-marker { position:absolute; left:0; right:0; height:0; pointer-events:none; }
@@ -41,7 +41,8 @@ html[data-motion='reduced'] .opening-frame { background-image:none; }
 .loader-paws .paw-dash:nth-child(6) { stroke:#d7c4ae; animation-delay:-1.25s; }
 @keyframes paw-dashArray { 0% { stroke-dasharray:0 1 359 0; } 50% { stroke-dasharray:0 359 1 0; } 100% { stroke-dasharray:359 1 0 0; } }
 @keyframes paw-dashOffset { 0% { stroke-dashoffset:365; } 100% { stroke-dashoffset:5; } }
-.loader-paws:hover .paw-front, .loader-paws:focus-visible .paw-front { opacity:1; }
+.loader-paws:focus-visible .paw-front { opacity:1; }
+@media (hover: hover) and (pointer: fine) { .loader-paws:hover .paw-front { opacity:1; } }
 html[data-motion='reduced'] .loader-paws .paw-dash { animation:none; stroke-dasharray:359 1; stroke-dashoffset:0; }
 .growing,.day,.stories { position:relative; isolation:isolate; }
 .growing>.chapter-meta,.growing>.growth-layout,.day>:not(.background-type) { position:relative; z-index:1; }

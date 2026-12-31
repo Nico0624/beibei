@@ -11,10 +11,13 @@ body[data-page="menu"] .menu-page, body[data-page="menu"] .site-footer { positio
 .menu-label { display: block; position: relative; transform: translate(0,0); }
 .menu-title { display: block; font: clamp(21px, 2.4vw, 36px)/1.13 var(--font-editorial); letter-spacing: -.035em; }
 .menu-subtitle { display: block; font-size: 9px; color: var(--muted); letter-spacing: .15em; margin-top: 7px; }
-.menu-arrow { font-size: 20px; opacity: .45; transition: transform .35s var(--ease), opacity .35s; }
-.menu-item::after { content: ""; position: absolute; left: 44px; right: 0; height: 1px; bottom: -1px; background: var(--brown); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
-.menu-item:hover::after, .menu-item:focus-visible::after { transform: scaleX(1); }
-.menu-item:hover .menu-arrow { transform: translate(4px, -3px); opacity: 1; }
+.menu-arrow { font-size: 20px; opacity: .45; transition: transform .2s var(--ease), opacity .2s ease; }
+.menu-item::after { content: ""; position: absolute; left: 44px; right: 0; height: 1px; bottom: -1px; background: var(--brown); transform: scaleX(0); transform-origin: left; transition: transform .28s var(--ease); }
+.menu-item:focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  .menu-item:hover::after { transform: scaleX(1); }
+  .menu-item:hover .menu-arrow { transform: translate(4px, -3px); opacity: 1; }
+}
 .menu-photo-column { padding-top: 18px; }
 .menu-photo { height: clamp(390px, 70svh, 760px); width: 100%; border: none; background: var(--sand); }
 .menu-photo img { object-position: 50% 56%; }

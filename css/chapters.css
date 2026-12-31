@@ -38,7 +38,8 @@
 .growth-copy .chapter-heading { font-size: clamp(52px, 6.5vw, 102px); }
 .growth-copy .placeholder-copy { margin: 32px 0 42px; max-width: 300px; }
 .growth-controls { display: flex; gap: 24px; }
-.stage-button { background: transparent; color: var(--ivory); padding: 12px 0; min-width: 52px; border-bottom: 1px solid var(--line-dark); font: 16px var(--font-editorial); opacity: .5; transition: opacity .3s, border-color .3s; }
+.stage-button { background: transparent; color: var(--ivory); padding: 12px 0; min-width: 52px; border-bottom: 1px solid var(--line-dark); font: 16px var(--font-editorial); opacity: .5; transition: opacity .22s var(--ease), border-color .22s var(--ease), transform .16s var(--ease); }
+.stage-button:active { transform: scale(.97); }
 .stage-button[aria-pressed="true"] { opacity: 1; border-color: var(--ivory); }
 .growth-hint { font-size: 9px; color: var(--sand); opacity: .55; letter-spacing: .08em; margin-top: 22px; }
 .stories { padding: 82px var(--gutter) 100px; background: var(--paper); }
@@ -77,7 +78,8 @@
 .scene-fade { animation: scene-in .45s var(--ease); }
 @keyframes scene-in { from { opacity: .45; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 .day-timeline { position: relative; display: grid; grid-template-columns: repeat(var(--scene-count, 4), 1fr); margin-top: 42px; border-bottom: 1px solid var(--line); }
-.time-button { min-height: 74px; background: transparent; font: 11px var(--font-label); color: var(--muted); position: relative; padding: 12px 4px; }
+.time-button { min-height: 74px; background: transparent; font: 11px var(--font-label); color: var(--muted); position: relative; padding: 12px 4px; transition: color .15s ease, transform .16s var(--ease); }
+.time-button:active { transform: scale(.97); }
 .time-button::before { content: ""; position: absolute; left: 50%; bottom: -3px; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
 .time-button[aria-selected="true"] { color: var(--brown); }
 .time-button small { display: block; margin-top: 12px; font-size: 9px; letter-spacing: .14em; }

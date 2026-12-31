@@ -6,10 +6,10 @@
 .site-header { --header-inset: clamp(20px, 3.2vw, 58px); padding-inline: var(--header-inset); }
 .menu-link { position: relative; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; display: grid; place-items: center; flex: none; }
 .menu-lines { width: 19px; gap: 4px; }
-.menu-lines i { width: 12px; transition: transform .35s var(--ease), width .35s var(--ease); }
+.menu-lines i { width: 12px; transition: transform .2s var(--ease), width .2s var(--ease); }
 .menu-lines i:first-child { justify-self: end; }
 .menu-lines i:last-child { justify-self: start; }
-.menu-link:hover .menu-lines i { width: 19px; transform: none; }
+@media (hover: hover) and (pointer: fine) { .menu-link:hover .menu-lines i { width: 19px; transform: none; } }
 body[data-page="menu"] .menu-lines { gap: 0; }
 body[data-page="menu"] .menu-lines i { width: 19px; }
 body[data-page="menu"] .menu-lines i:first-child { transform: translateY(.5px) rotate(45deg); }
@@ -82,8 +82,9 @@ html[data-motion="reduced"] .story-title { opacity:1; transform:none; }
 [data-renderer="webgl"] .flex-static { display:none; }
 .anniversary-controls { border-bottom:1px solid var(--line-dark); }
 .anniversary-controls div { display:flex; gap:8px; }
-.anniversary-controls button { width:40px; height:40px; border-radius:50%; background:none; border:1px solid var(--line-dark); color:var(--ivory); }
-.anniversary-controls button:hover { background:var(--ivory); color:var(--brown); }
+.anniversary-controls button { width:40px; height:40px; border-radius:50%; background:none; border:1px solid var(--line-dark); color:var(--ivory); transition: background-color .15s ease, color .15s ease, transform .16s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .anniversary-controls button:hover { background:var(--ivory); color:var(--brown); } }
+.anniversary-controls button:active { transform: scale(.92); }
 /* Stories: trajectory drawn once behind the story cards; the moving ball has no trail. */
 .stories-content { grid-template-columns: 100px minmax(0,1fr); gap: clamp(15px, 4vw, 75px); }
 .stories-route { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }

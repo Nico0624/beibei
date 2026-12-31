@@ -29,17 +29,25 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
 .music-lines i:nth-child(3) { height: 9px; }
 .menu-link { display: flex; align-items: center; justify-content: center; gap: 16px; font: 11px var(--font-label); letter-spacing: .14em; padding: 12px 0; }
 .menu-lines { width: 21px; display: grid; gap: 5px; }
-.menu-lines i { width: 100%; height: 1px; background: currentColor; transition: transform .3s var(--ease); }
-.menu-link:hover .menu-lines i:first-child { transform: translateX(4px); }
-.menu-link:hover .menu-lines i:last-child { transform: translateX(-4px); }
+.menu-lines i { width: 100%; height: 1px; background: currentColor; transition: transform .18s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .menu-link:hover .menu-lines i:first-child { transform: translateX(4px); }
+  .menu-link:hover .menu-lines i:last-child { transform: translateX(-4px); }
+}
+/* Press feedback on the header icons */
+.brand, .music-control, .settings > summary, .menu-link { transition: transform .16s var(--ease); }
+.brand:active, .music-control:active, .settings > summary:active, .menu-link:active { transform: scale(.92); }
 .settings { position: relative; }
 .settings > summary { list-style: none; cursor: pointer; }
 .settings > summary::-webkit-details-marker { display: none; }
 .settings > summary svg { display: block; }
-.settings-panel { position: absolute; top: 46px; right: 0; width: 208px; padding: 18px 20px; background: var(--paper); color: var(--brown); border: 0; box-shadow: 0 18px 44px rgba(40, 28, 22, .22); }
+.settings-panel { position: absolute; top: 46px; right: 0; width: 208px; padding: 18px 20px; background: var(--paper); color: var(--brown); border: 0; box-shadow: 0 18px 44px rgba(40, 28, 22, .22); transform-origin: top right; }
+.settings[open] .settings-panel { animation: settings-in .16s var(--ease); }
+@keyframes settings-in { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
 .settings-panel label { display: block; font-size: 11px; line-height: 1.9; }
-.settings-panel select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 7px 0; border-radius: 0; }
-.motion-control { width: 100%; min-height: 44px; margin-top: 18px; padding: 10px 0; text-align: left; background: transparent; font-size: 11px; border-bottom: 1px solid var(--line); }
+.settings-panel select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 7px 0; border-radius: 0; transition: border-color .15s ease; }
+.motion-control { width: 100%; min-height: 44px; margin-top: 18px; padding: 10px 0; text-align: left; background: transparent; font-size: 11px; border-bottom: 1px solid var(--line); transition: opacity .15s ease; }
+.motion-control:active { opacity: .65; }
 .settings-note { font-size: 10px; line-height: 1.8; color: var(--muted); margin: 12px 0 0; }
 .eyebrow { font: 10px/1.6 var(--font-label); text-transform: uppercase; letter-spacing: .2em; }
 .chapter-heading { margin: 0; font: clamp(52px, 8vw, 124px)/.95 var(--font-editorial); letter-spacing: -.055em; font-weight: 400; }
@@ -60,8 +68,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
 .dark .photo-slot { border-color: var(--line-dark); background: rgba(234, 229, 220, .03); }
 .dark .slot-label { color: var(--sand); }
 .arrow-link { display: inline-flex; align-items: center; gap: 36px; padding: 14px 0; border-bottom: 1px solid currentColor; font-size: 11px; letter-spacing: .12em; }
-.arrow-link span { transition: transform .4s var(--ease); font-size: 20px; }
-.arrow-link:hover span { transform: translateX(7px); }
+.arrow-link span { transition: transform .22s var(--ease); font-size: 20px; }
+@media (hover: hover) and (pointer: fine) { .arrow-link:hover span { transform: translateX(7px); } }
 .site-footer { padding: 32px var(--gutter) calc(32px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; gap: 20px; font: 9px/1.7 var(--font-label); letter-spacing: .15em; border-top: 1px solid var(--line); }
 .site-footer.dark { border-color: var(--line-dark); }
 .site-footer a { display: inline-flex; gap: 20px; }
