@@ -1,0 +1,38 @@
+/* ID badge (Lanyard) — a new page right after the opening. Dark tone, ivory card on the left, facts on the right. */
+.badge { position:relative; min-height:100svh; display:flex; align-items:stretch; padding:0 var(--gutter); }
+.badge-layout { width:100%; display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); gap:clamp(24px,4vw,72px); align-items:center; }
+.badge-stage { position:relative; height:100svh; min-height:600px; min-width:0; }
+.lanyard-host { position:absolute; inset:0; }
+.lanyard-host canvas { display:block; width:100%; height:100%; touch-action:pan-y; }
+.badge-fallback { position:absolute; inset:0; display:grid; place-items:center; }
+.badge-fallback img { width:auto; height:min(76%,580px); max-width:100%; border-radius:20px; box-shadow:0 26px 60px rgba(0,0,0,.42); }
+.badge-copy { min-width:0; max-width:520px; }
+.badge-copy .eyebrow { margin:0 0 22px; color:var(--sand); opacity:.72; }
+.badge-copy .chapter-heading { margin:0 0 26px; font-size:clamp(56px,7.4vw,118px); color:var(--ivory); }
+.badge-intro { margin:0 0 30px; max-width:420px; font-size:13px; line-height:2.1; letter-spacing:.05em; color:var(--sand); }
+.badge-fields { margin:0; border-top:1px solid var(--line-dark); }
+.badge-field { display:grid; grid-template-columns:minmax(120px,.72fr) minmax(0,1fr); gap:16px; align-items:baseline; padding:14px 0; border-bottom:1px solid var(--line-dark); }
+.badge-field dt { font:10px var(--font-label); letter-spacing:.16em; color:var(--sand); opacity:.7; text-transform:uppercase; }
+.badge-field dd { margin:0; font:400 16px var(--font-title); letter-spacing:.04em; color:var(--ivory); }
+.badge-hint { margin:22px 0 0; display:flex; align-items:center; gap:10px; font:10px var(--font-label); letter-spacing:.14em; color:var(--sand); opacity:.62; }
+.badge-hint::before { content:""; width:22px; height:1px; background:currentColor; opacity:.7; }
+@media (max-width:900px) {
+  .badge { min-height:0; padding:0 var(--gutter) max(34px, env(safe-area-inset-bottom, 0px)); }
+  .badge-layout { grid-template-columns:minmax(0,1fr); gap:8px; align-items:start; }
+  .badge-stage { height:min(64svh,560px); min-height:380px; }
+  .badge-copy { max-width:none; }
+  .badge-copy .eyebrow { margin-bottom:14px; }
+  .badge-copy .chapter-heading { margin-bottom:16px; }
+  .badge-intro { margin-bottom:18px; }
+  .badge-hint { display:none; }
+}
+@media (max-width:700px) {
+  .badge-layout { gap:4px; }
+  .badge-stage { height:min(62svh,520px); min-height:360px; }
+  .badge-copy .chapter-heading { font-size:clamp(44px,13.4vw,64px); }
+  .badge-copy .eyebrow { font-size:9px; margin-bottom:10px; }
+  .badge-intro { font-size:12px; line-height:1.9; margin-bottom:14px; }
+  .badge-field { grid-template-columns:minmax(96px,.62fr) minmax(0,1fr); gap:12px; padding:10px 0; }
+  .badge-field dd { font-size:14px; }
+  .badge-fallback img { height:min(86%,420px); border-radius:16px; }
+}

@@ -99,16 +99,16 @@
     let instance = null, visible = true;
     const globalCanvas = canvas.classList.contains('site-contours');
     const tones = {
-      opening: [0xeae5dc,0xe6e0d5,0xbeb09b], growing: [0x382c27,0x3d302a,0x57463d],
+      opening: [0xeae5dc,0xe6e0d5,0xbeb09b], badge: [0x2c221d,0x342922,0x5e4a3d], growing: [0x382c27,0x3d302a,0x57463d],
       stories: [0xe2d7c9,0xdcd0c3,0xb8a797], day: [0xd5d1cb,0xdad6d0,0xa8a29b],
       menu: [0xd5cdc4,0xddd4cc,0xa5958b]
     };
-    const anchors = ['growing','stories','day'].map(id=>document.getElementById(id));
+    const anchors = ['badge','growing','stories','day'].map(id=>document.getElementById(id));
     const end = document.querySelector('#archive');
     const rgb = n => [((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255];
     const palettes = Object.fromEntries(Object.entries(tones).map(([id,values])=>[id,values.map(rgb)]));
     let positions=[], measures=0, cutoff=Infinity;
-    const keys=['opening','growing','stories','day'];
+    const keys=['opening','badge','growing','stories','day'];
     let current=palettes[globalCanvas?'opening':'menu'];
     const clamp01=v=>Math.max(0,Math.min(1,v));
     const smooth=t=>t*t*(3-2*t);

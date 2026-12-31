@@ -26,14 +26,20 @@
     if (window.gsap) gsap.set([frame, depth, mat, matBox, paper, bottomBar].filter(Boolean), { clearProps: 'transform,clipPath,opacity,top,right,bottom,left,borderRadius,transformOrigin,scale' });
     if (app.reduced || !window.gsap || !window.ScrollTrigger) { window.ScrollTrigger?.refresh(); return; }
     const compact = innerWidth <= 700;
-    /* The sheet shrinks to a centred picture frame (not full screen) and Beibei is centred inside it. */
+    /* The sheet shrinks to a centred picture frame (not full screen) and Beibei's head is centred inside it.
+       The cutout's face sits above the square's geometric centre, so the target shifts down by the same amount. */
     const inset = compact ? { x: 6, y: 18, round: 10 } : { x: 21, y: 11, round: 12 };
+    const HEAD_CENTER = .45;
     const clip = `inset(${inset.y}% ${inset.x}% ${inset.y}% ${inset.x}% round ${inset.round}px)`;
     const fitScale = () => {
       const w = frame.clientWidth || innerWidth, h = frame.clientHeight || innerHeight;
       const winW = w * (1 - inset.x * 2 / 100), winH = h * (1 - inset.y * 2 / 100);
       const box = depth.offsetWidth || 1;
-      return Math.min(winW / box, winH / box) * .9;
+      return Math.min(winW / box, winH / box) * .88;
+    };
+    const centredBottom = () => {
+      const box = depth.offsetHeight || 1;
+      return (frame.clientHeight - box) / 2 - (0.5 - HEAD_CENTER) * box * fitScale();
     };
     const fromLeft = () => (frame.clientWidth || innerWidth) * (compact ? .5 : .605);
     const fromBottom = () => (frame.clientHeight || innerHeight) * (compact ? .015 : .008);
@@ -48,7 +54,7 @@
     if (depth) {
       scrollTween.fromTo(depth,
         { left: fromLeft, bottom: fromBottom },
-        { left: () => frame.clientWidth / 2, bottom: () => (frame.clientHeight - depth.offsetHeight) / 2, scale: fitScale, transformOrigin: '50% 50%', ease: 'power1.inOut', duration: 1, immediateRender: false }, 0);
+        { left: () => frame.clientWidth / 2, bottom: centredBottom, scale: fitScale, transformOrigin: '50% 50%', ease: 'power1.inOut', duration: 1, immediateRender: false }, 0);
     }
     if (mat && matBox) {
       scrollTween.fromTo(mat, { opacity: 0 }, { opacity: 1, ease: 'power1.out', duration: .2 }, .12)

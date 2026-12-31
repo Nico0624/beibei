@@ -16,8 +16,9 @@
   <link rel="stylesheet" href="css/pulse-heart.css?v=1">
   <link rel="stylesheet" href="css/portrait.css?v=10">
   <link rel="stylesheet" href="css/archive.css?v=4">
-  <link rel="stylesheet" href="css/editorial.css?v=21">
+  <link rel="stylesheet" href="css/editorial.css?v=22">
   <link rel="stylesheet" href="css/chapter-planes.css?v=1">
+  <link rel="stylesheet" href="css/badge.css?v=1">
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script defer src="js/reused/ln-intro.js"></script>
@@ -28,14 +29,16 @@
   <script defer src="js/reused/pulse-heart.js?v=1"></script>
   <script defer src="js/reused/scroll-ball-tennis.js?v=3"></script>
   <script defer src="js/reused/chapter-switch.js?v=1"></script>
-  <script defer src="js/config.js?v=5"></script>
-  <script defer src="js/core.js?v=10"></script>
-  <script defer src="js/home.js?v=20"></script>
+  <script defer src="js/config.js?v=6"></script>
+  <script defer src="js/core.js?v=11"></script>
+  <script defer src="js/home.js?v=21"></script>
+  <script defer src="js/badge.js?v=1"></script>
+  <script type="module" src="js/reused/lanyard.js?v=1"></script>
   <script defer src="js/stories-timeline.js?v=5"></script>
   <script defer src="js/reused/flex-carousel-shaders.js?v=1"></script>
   <script defer src="js/reused/flex-carousel.js?v=7"></script>
   <script defer src="js/anniversary.js?v=2"></script>
-  <script defer src="js/reused/dome-gallery.js?v=3"></script>
+  <script defer src="js/reused/dome-gallery.js?v=4"></script>
   <script defer src="js/archive.js?v=4"></script>
   <script defer src="js/archive-handoff.js?v=1"></script>
   <script defer src="js/reused/tech-heading.js?v=2"></script>
@@ -68,11 +71,26 @@
               </div>
             </div>
             <div class="hero-bottom">
-              <a class="scroll-cue" href="#growing"><span aria-hidden="true">↓</span> 向下浏览</a>
+              <a class="scroll-cue" href="#badge"><span aria-hidden="true">↓</span> 向下浏览</a>
               <div class="hero-edition">PORTRAIT STUDY / AI 视觉演绎</div>
             </div>
           </div>
           <div class="opening-mat" data-opening-mat aria-hidden="true"><i></i></div>
+        </div>
+      </section>
+      <section id="badge" class="badge dark" data-nav-theme-target="dark" aria-labelledby="badge-heading">
+        <div class="badge-layout">
+          <div class="badge-stage">
+            <div class="lanyard-host" data-lanyard aria-hidden="true"></div>
+            <div class="badge-fallback" data-badge-fallback hidden><img src="assets/web/badge-front.png" width="1024" height="1440" alt="贝贝的身份工牌：正面肖像与姓名" loading="lazy"></div>
+          </div>
+          <div class="badge-copy">
+            <p class="eyebrow">ID CARD / 身份工牌</p>
+            <h2 id="badge-heading" class="chapter-heading">Meet <em>Beibei.</em></h2>
+            <p class="badge-intro" data-badge-intro></p>
+            <dl class="badge-fields" data-badge-fields></dl>
+            <p class="badge-hint" data-badge-hint></p>
+          </div>
         </div>
       </section>
       <div class="chapter-divider dark" data-nav-theme-target="dark"><span>贝贝</span><span>FIVE CHAPTERS / 五个章节</span></div>
