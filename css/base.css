@@ -20,7 +20,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
 .site-header[data-nav-theme="dark"] { color: var(--ivory); }
 .brand { display: flex; align-items: center; width: 44px; height: 44px; justify-content: flex-start; }
 .brand-mark { width: 26px; height: 26px; }
-.header-actions { display: flex; align-items: center; gap: clamp(4px, .8vw, 12px); }
+.header-actions { display: flex; align-items: center; gap: 0; position: relative; padding: 3px; border: 1px solid color-mix(in srgb, currentColor 34%, transparent); border-radius: 16px; }
 .music-control, .settings > summary { width: 44px; height: 44px; display: grid; place-items: center; background: none; padding: 0; border: 0; color: inherit; cursor: pointer; }
 .music-control[hidden] { display: none; }
 .music-lines { display: flex; gap: 2px; align-items: center; height: 12px; }
@@ -37,11 +37,11 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
 /* Press feedback on the header icons */
 .brand, .music-control, .settings > summary, .menu-link { transition: transform .16s var(--ease); }
 .brand:active, .music-control:active, .settings > summary:active, .menu-link:active { transform: scale(.92); }
-.settings { position: relative; }
+.settings { position: static; }
 .settings > summary { list-style: none; cursor: pointer; }
 .settings > summary::-webkit-details-marker { display: none; }
 .settings > summary svg { display: block; }
-.settings-panel { position: absolute; top: 46px; right: 0; width: 208px; padding: 18px 20px; background: var(--paper); color: var(--brown); border: 0; box-shadow: 0 18px 44px rgba(40, 28, 22, .22); transform-origin: top right; }
+.settings-panel { position: absolute; top: calc(100% + 10px); right: 0; width: 208px; padding: 18px 20px; background: var(--paper); color: var(--brown); border: 0; box-shadow: 0 18px 44px rgba(40, 28, 22, .22); transform-origin: top right; }
 .settings[open] .settings-panel { animation: settings-in .16s var(--ease); }
 @keyframes settings-in { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
 .settings-panel label { display: block; font-size: 11px; line-height: 1.9; }
