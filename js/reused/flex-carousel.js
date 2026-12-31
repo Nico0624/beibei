@@ -7,7 +7,7 @@
   function mount(root, app, data) {
     const surface=root.querySelector('.flex-surface'), canvas=root.querySelector('canvas'), status=root.querySelector('[data-flex-position]');
     const demo=!data.length;
-    const items=demo?Array.from({length:5},(_,i)=>({title:'片框 '+String(i+1).padStart(2,'0')})):data;
+    const items=demo?Array.from({length:5},()=>({title:''})):data;
     const n=items.length;
     root.dataset.empty=String(demo);
     const shades=['#866d5d','#68564d','#9a8067','#6d564c','#827468'];
@@ -24,7 +24,7 @@
     root.addEventListener('pointerleave',()=>{hovering=false;start();});
     root.addEventListener('focusin',start);root.addEventListener('focusout',()=>queueMicrotask(start));
     const fallback=root.querySelector('.flex-static');
-    function updateLabel(i){ if(i===centered)return;centered=i;status.textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');root.querySelector('[data-flex-caption]').textContent=items[i].title||'';fallback.style.setProperty('--frame-shade',shades[i%shades.length]);fallback.textContent=items[i].title||'纪念照片';if(items[i].src){const img=new Image();img.alt=items[i].alt||'';img.src=app.asset(items[i].src);img.addEventListener('load',()=>{if(centered===i)fallback.replaceChildren(img);});}}
+    function updateLabel(i){ if(i===centered)return;centered=i;status.textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');root.querySelector('[data-flex-caption]').textContent=items[i].title||'';fallback.style.setProperty('--frame-shade',shades[i%shades.length]);fallback.textContent=items[i].title||'';if(items[i].src){const img=new Image();img.alt=items[i].alt||'';img.src=app.asset(items[i].src);img.addEventListener('load',()=>{if(centered===i)fallback.replaceChildren(img);});}}
     const nearest=(m,at)=>m.centers.reduce((best,c,i)=>Math.abs(wrap(c-at,m.loop))<Math.abs(wrap(m.centers[best]-at,m.loop))?i:best,0);
     const snapPoint=(m,at)=>at+wrap(m.centers[nearest(m,at)]-at,m.loop);
     function step(delta){if(!layout)return;const i=nearest(layout,goal),j=(i+delta+n)%n;
@@ -111,7 +111,7 @@
     const slots=items.map((item,i)=>{
       const t=texture(),c=document.createElement('canvas');c.width=300;c.height=400;const ctx=c.getContext('2d');
       const [a,b]=tones[i%tones.length];const g=ctx.createLinearGradient(0,0,300,400);g.addColorStop(0,a);g.addColorStop(1,b);ctx.fillStyle=g;ctx.fillRect(0,0,300,400);
-      ctx.strokeStyle='#eae5dc79';ctx.strokeRect(22,22,256,356);ctx.strokeRect(45,48,210,248);ctx.fillStyle='#eae5dc';ctx.font='72px Georgia';ctx.textAlign='center';ctx.fillText(String(i+1).padStart(2,'0'),150,197);ctx.font='12px sans-serif';ctx.fillText('照片待加入',150,339);upload(t,c);
+      ctx.strokeStyle='#eae5dc79';ctx.strokeRect(22,22,256,356);ctx.strokeRect(45,48,210,248);ctx.fillStyle='#eae5dc';ctx.font='72px Georgia';ctx.textAlign='center';ctx.fillText(String(i+1).padStart(2,'0'),150,197);upload(t,c);
       const slot={t,w:300,h:400};if(item.src){const im=new Image();im.decoding='async';im.onload=()=>{if(!alive)return;upload(t,im);slot.w=im.naturalWidth;slot.h=im.naturalHeight;wake();};im.src=app.asset(item.src);}return slot;
     });
     function resize(width,height){w=width;h=height;dpr=Math.min(devicePixelRatio||1,app.quality==='high'?2:1.35,Math.sqrt(2100000/(w*h)));

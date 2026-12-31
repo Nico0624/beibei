@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const root = document.documentElement;
+  root.classList.add('has-js');
   const config = window.BEIBEI;
   const base = document.body.dataset.base || '.';
   const storage = {
@@ -16,10 +17,10 @@
   const page = document.body.dataset.page;
   const header = document.querySelector('[data-header]');
   if (header) {
-    header.innerHTML = `<a class="brand" data-nav-group="brand" href="${base}/index.html" aria-label="贝贝，返回首页">${paw}<span class="brand-name">贝贝</span></a>
+    header.innerHTML = `<a class="brand" data-nav-group="brand" href="${base}/index.html" aria-label="贝贝，返回首页">${paw}</a>
       <div class="header-actions" data-nav-group="btns">
-        <button class="music-control" data-music-control type="button" aria-label="背景音乐待加入" disabled><span class="music-lines" aria-hidden="true"><i></i><i></i><i></i></span><span data-music-label>SOUND / 待加入</span></button>
-        <details class="settings"><summary>设置 / SETTINGS</summary><div class="settings-panel"><label>画质<select data-quality-control aria-label="画质"><option value="high">高画质</option><option value="balanced">均衡</option><option value="minimal">轻量</option></select></label><button class="motion-control" data-motion-control type="button" aria-pressed="false">减少动态：关</button><p class="settings-note">设置保存在此浏览器。音乐与真实照片待加入。</p></div></details>
+        <button class="music-control" data-music-control type="button" aria-label="背景音乐" hidden><span class="music-lines" aria-hidden="true"><i></i><i></i><i></i></span></button>
+        <details class="settings"><summary aria-label="设置" title="设置"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h7M15 7h5M4 12h2M10 12h10M4 17h9M17 17h3"/><circle cx="13" cy="7" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg></summary><div class="settings-panel"><label>画质<select data-quality-control aria-label="画质"><option value="high">高画质</option><option value="balanced">均衡</option><option value="minimal">轻量</option></select></label><button class="motion-control" data-motion-control type="button" aria-pressed="false">减少动态：关</button></div></details>
         <a class="menu-link" href="${page === 'menu' ? base + '/index.html' : base + '/pages/menu.html'}"><span class="sr-only">${page === 'menu' ? '关闭目录' : '打开目录'}</span><span class="menu-lines" aria-hidden="true"><i></i><i></i></span></a>
       </div>`;
   }
@@ -171,17 +172,18 @@
 
   /* No audio file is chosen. This interface activates only when the owner supplies one. */
   const musicButton = document.querySelector('[data-music-control]');
-  if (!config.features.music && musicButton) musicButton.hidden = true;
+  if (musicButton && !(config.features.music && config.audio.src)) musicButton.hidden = true;
   if (config.features.music && config.audio.src && musicButton) {
     const audio = new Audio(app.asset(config.audio.src));
     audio.loop = true; audio.preload = 'none'; audio.volume = config.audio.volume;
     const previousTime = Number(storage.get('audio-time')) || 0;
     audio.addEventListener('loadedmetadata', () => { if (audio.duration > previousTime) audio.currentTime = previousTime; });
+    musicButton.hidden = false;
     musicButton.disabled = false;
     function syncMusic() {
       musicButton.setAttribute('aria-label', audio.paused ? '播放背景音乐' : '暂停背景音乐');
       musicButton.setAttribute('aria-pressed', String(!audio.paused));
-      musicButton.querySelector('[data-music-label]').textContent = audio.paused ? 'SOUND OFF' : 'SOUND ON';
+      musicButton.dataset.state = audio.paused ? 'off' : 'on';
     }
     musicButton.addEventListener('click', async () => {
       if (!audio.paused) audio.pause();

@@ -25,7 +25,8 @@ html[data-motion="reduced"] .opening-frame, html[data-motion="reduced"] body[dat
 .opening-frame .contour-canvas { opacity: .77; scale: 1.07; }
 .chapter-divider.dark { border-color: var(--line-dark); }
 .hero-visual { position: absolute; inset: 0; height: auto; min-height: 0; width: auto; perspective: 1500px; z-index: 1; pointer-events: none; }
-.hero-depth { position: absolute; left: 50%; width: min(83vw, 92svh, 1040px); height: auto; aspect-ratio: 1; bottom: -1.8svh; translate: -50% 0; transform-origin: center 58%; }
+.hero-depth { position: absolute; left: 50%; width: min(83vw, 92svh, 1040px); height: auto; aspect-ratio: 1; bottom: -1.8svh; transform-origin: center 58%; }
+html:not(.has-js) .hero-depth { translate: -50% 0; }
 .hero-depth > div { position: absolute; inset: 0; }
 .hero-depth img { width: 100%; height: 100%; object-fit: contain; }
 .hero-depth { transform-style: flat; }

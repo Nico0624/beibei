@@ -25,7 +25,7 @@
     });
     const TILE_FIT = .86;
     function rotate(){sphere.style.transform=`translateZ(${-radius}px) rotateX(${rx}deg) rotateY(${ry}deg)`;}
-    function size(){const {width:w,height:h}=scene.getBoundingClientRect(); radius=Math.round(clamp(Math.min(w*.83,h*1.35),300,1220)); root.style.setProperty('--dome-radius',radius+'px');root.style.setProperty('--dome-size',(radius*6.28/segments*TILE_FIT)+'px');rotate();}
+    function size(){const w=scene.clientWidth||1,h=scene.clientHeight||1; radius=Math.round(clamp(Math.min(w*.83,h*1.35),300,1220)); root.style.setProperty('--dome-radius',radius+'px');root.style.setProperty('--dome-size',(radius*6.28/segments*TILE_FIT)+'px');rotate();}
     function setProgress(p){progress=clamp(p,0,1);root.dataset.progress=progress.toFixed(3);root.style.setProperty('--spread-x',String(.4+.6*progress));root.style.setProperty('--spread-y',String(.36+.64*progress));root.style.setProperty('--dome-visibility',String(.58+.42*progress));const turn=root.querySelector('.dome-turn');if(turn)turn.style.transform=`scale(${.72+.28*progress})`;}
     const frontFirst=[...tiles].sort((a,b)=>Math.hypot(a.rotateY+6,a.rotateX*1.5)-Math.hypot(b.rotateY+6,b.rotateX*1.5));
     const ranks=new Map(frontFirst.map((tile,i)=>[tile.i,i]));

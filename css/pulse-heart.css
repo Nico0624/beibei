@@ -137,7 +137,8 @@
 /* Website palette/size adapter. The component's original animation CSS stays above. */
 .story-like-group { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
 .story .pulse-heart { --ph-pill: var(--ivory); --ph-idle: var(--muted); --ph-liked: var(--brown); --ph-text: var(--brown); font-family: var(--font-body); }
-.story .pulse-heart__pill { border: 1px solid var(--line); padding: 0 12px; gap: 7px; }
+.story .pulse-heart { min-width: 44px; min-height: 44px; }
+.story .pulse-heart__pill { border: 1px solid var(--line); padding: 0 14px; gap: 7px; min-height: 44px; }
 .story .pulse-heart__count { font: 12px var(--font-label); }
 .story-like-note { color: var(--muted); font-size: 9px; letter-spacing: .08em; }
 html[data-motion="reduced"] .pulse-heart__pill, html[data-motion="reduced"] .pulse-heart__heart, html[data-motion="reduced"] .pulse-heart__roll { will-change: auto; }

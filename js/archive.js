@@ -25,7 +25,6 @@
     count.textContent=String(selection.length).padStart(2,'0');
     filters.querySelectorAll('button[data-year]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.year===year)));
     dome.setItems(selection);stage.dataset.empty=String(!photos.length);
-    document.querySelector('.archive-controls-note').textContent=photos.length?'按真实年份筛选':'空片框演示 · 没有加入照片';
   }
   filters.addEventListener('click',e=>{const b=e.target.closest('button[data-year]');if(b)filter(b.dataset.year);});
   stage.querySelectorAll('[data-dome-turn]').forEach(b=>b.addEventListener('click',()=>dome.turn(Number(b.dataset.domeTurn)*15)));

@@ -11,14 +11,14 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/cutouts/beibei-opening.webp">
   <link rel="stylesheet" href="css/tokens.css?v=1">
-  <link rel="stylesheet" href="css/base.css?v=3">
-  <link rel="stylesheet" href="css/chapters.css?v=3">
-  <link rel="stylesheet" href="css/pulse-heart.css?v=1">
-  <link rel="stylesheet" href="css/portrait.css?v=10">
-  <link rel="stylesheet" href="css/archive.css?v=4">
-  <link rel="stylesheet" href="css/editorial.css?v=22">
+  <link rel="stylesheet" href="css/base.css?v=5">
+  <link rel="stylesheet" href="css/chapters.css?v=4">
+  <link rel="stylesheet" href="css/pulse-heart.css?v=2">
+  <link rel="stylesheet" href="css/portrait.css?v=11">
+  <link rel="stylesheet" href="css/archive.css?v=5">
+  <link rel="stylesheet" href="css/editorial.css?v=24">
   <link rel="stylesheet" href="css/chapter-planes.css?v=1">
-  <link rel="stylesheet" href="css/badge.css?v=1">
+  <link rel="stylesheet" href="css/badge.css?v=2">
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script defer src="js/reused/ln-intro.js"></script>
@@ -29,17 +29,16 @@
   <script defer src="js/reused/pulse-heart.js?v=1"></script>
   <script defer src="js/reused/scroll-ball-tennis.js?v=3"></script>
   <script defer src="js/reused/chapter-switch.js?v=1"></script>
-  <script defer src="js/config.js?v=6"></script>
-  <script defer src="js/core.js?v=11"></script>
-  <script defer src="js/home.js?v=21"></script>
-  <script defer src="js/badge.js?v=1"></script>
-  <script type="module" src="js/reused/lanyard.js?v=1"></script>
+  <script defer src="js/config.js?v=7"></script>
+  <script defer src="js/core.js?v=12"></script>
+  <script defer src="js/home.js?v=22"></script>
+  <script defer src="js/badge.js?v=6"></script>
   <script defer src="js/stories-timeline.js?v=5"></script>
   <script defer src="js/reused/flex-carousel-shaders.js?v=1"></script>
-  <script defer src="js/reused/flex-carousel.js?v=7"></script>
-  <script defer src="js/anniversary.js?v=2"></script>
-  <script defer src="js/reused/dome-gallery.js?v=4"></script>
-  <script defer src="js/archive.js?v=4"></script>
+  <script defer src="js/reused/flex-carousel.js?v=8"></script>
+  <script defer src="js/anniversary.js?v=3"></script>
+  <script defer src="js/reused/dome-gallery.js?v=5"></script>
+  <script defer src="js/archive.js?v=5"></script>
   <script defer src="js/archive-handoff.js?v=1"></script>
   <script defer src="js/reused/tech-heading.js?v=2"></script>
   <script defer src="js/editorial.js?v=16"></script>
@@ -63,33 +62,27 @@
         <div class="opening-sticky">
           <div class="opening-frame" data-hero-animation-container>
             <div class="opening-paper" data-opening-paper aria-hidden="true"></div>
-            <div class="opening-type"><h1 data-tech-heading><span class="tech-fallback">Beibei.</span></h1><p>THE PORTRAIT / 贝贝</p></div>
+            <div class="opening-type"><h1 data-tech-heading><span class="tech-fallback">Beibei.</span></h1></div>
             <div class="hero-visual">
               <div class="hero-depth" data-opening-portrait>
                 <div class="hero-light" aria-hidden="true"></div>
                 <div class="hero-subject" data-hero-body><img src="assets/cutouts/beibei-opening.webp" width="1024" height="1024" fetchpriority="high" alt="贝贝正面肖像，AI 视觉演绎"></div>
               </div>
             </div>
-            <div class="hero-bottom">
-              <a class="scroll-cue" href="#badge"><span aria-hidden="true">↓</span> 向下浏览</a>
-              <div class="hero-edition">PORTRAIT STUDY / AI 视觉演绎</div>
-            </div>
           </div>
           <div class="opening-mat" data-opening-mat aria-hidden="true"><i></i></div>
         </div>
+        <span class="nav-tone-marker" data-nav-theme-target="dark" aria-hidden="true"></span>
       </section>
       <section id="badge" class="badge dark" data-nav-theme-target="dark" aria-labelledby="badge-heading">
         <div class="badge-layout">
           <div class="badge-stage">
             <div class="lanyard-host" data-lanyard aria-hidden="true"></div>
-            <div class="badge-fallback" data-badge-fallback hidden><img src="assets/web/badge-front.png" width="1024" height="1440" alt="贝贝的身份工牌：正面肖像与姓名" loading="lazy"></div>
+            <div class="badge-fallback" data-badge-fallback hidden><img src="assets/web/badge-front.jpg" width="1024" height="1440" alt="贝贝的身份工牌：正面肖像与姓名" loading="lazy"></div>
           </div>
           <div class="badge-copy">
-            <p class="eyebrow">ID CARD / 身份工牌</p>
             <h2 id="badge-heading" class="chapter-heading">Meet <em>Beibei.</em></h2>
-            <p class="badge-intro" data-badge-intro></p>
-            <dl class="badge-fields" data-badge-fields></dl>
-            <p class="badge-hint" data-badge-hint></p>
+            <p class="sr-only" data-badge-desc></p>
           </div>
         </div>
       </section>
@@ -103,7 +96,6 @@
               <div class="growth-layer" data-growth-layer="1" aria-hidden="true"><img src="assets/cutouts/beibei-growth-2.webp" alt="贝贝成长剪影 2，AI 视觉演绎" width="1024" height="1024"></div>
               <div class="growth-layer" data-growth-layer="2" aria-hidden="true"><img src="assets/cutouts/beibei-growth-3.webp" alt="贝贝成长剪影 3，AI 视觉演绎" width="1024" height="1024"></div>
             </div>
-            <div class="growth-stage-caption"><span data-growth-title>阶段 01</span><span>AI 视觉演绎</span><span data-growth-year>[年龄待填]</span></div>
             <div class="growth-controls" role="group" aria-label="选择成长阶段">
               <button class="stage-button" data-stage="0" type="button" aria-pressed="true" aria-label="阶段 01">01</button>
               <button class="stage-button" data-stage="1" type="button" aria-pressed="false" aria-label="阶段 02">02</button>
@@ -115,6 +107,7 @@
             <p class="placeholder-copy" data-growth-copy data-type="scroll-reveal">[贝贝介绍文字待提供]</p>
           </div>
         </div>
+        <span class="nav-tone-marker" data-nav-theme-target="light" aria-hidden="true"></span>
       </section>
       <section id="stories" class="stories" data-nav-theme-target="light" aria-labelledby="stories-heading">
         <div class="stories-heading title-interlude">
@@ -132,15 +125,14 @@
         <div class="background-type day-type" data-scroll-title="A Day with Beibei" aria-hidden="true"></div>
         <div class="day-heading">
           <h2 id="day-heading" class="chapter-heading" data-scroll-float="wave"><span>A Day</span><br><span>with <em>Beibei.</em></span></h2>
-          <span class="eyebrow">SELECT A MOMENT / 选择场景</span>
         </div>
         <div class="day-layout" data-day-panel role="tabpanel" id="day-panel" aria-labelledby="day-tab-0">
           <div class="lineart-frame">
-            <div class="lineart-inner" data-lineart><span class="slot-label"><span class="slot-number" data-scene-number>01</span>统一风格线稿待加入</span></div>
-            <div class="scene-meta"><span>LINE DRAWING / 线稿</span><span data-scene-time-small>--:--</span></div>
+            <div class="lineart-inner" data-lineart><span class="slot-label"><span class="slot-number" data-scene-number>01</span></span></div>
+            <div class="scene-meta"><span data-scene-time-small>--:--</span></div>
           </div>
           <div class="day-aside">
-            <div class="photo-slot day-photo" data-photo="day"><span class="slot-label">场景真实照片待加入</span></div>
+            <div class="photo-slot day-photo" data-photo="day"></div>
             <div><p class="scene-time" data-scene-time>--:--</p><h3 class="scene-title" data-scene-title>[场景标题]</h3><p class="scene-description" data-scene-description>[场景描述待提供]</p></div>
           </div>
         </div>
@@ -148,11 +140,10 @@
       </section>
       <section id="archive" class="archive-chapter dark" data-nav-theme-target="dark" aria-labelledby="archive-heading" data-gl="archive" data-gl-track="archive">
         <div class="archive-heading-row"><h2 id="archive-heading" class="chapter-heading" data-scroll-float="flip">The <em>Archive.</em></h2><p class="archive-heading-note" data-type="scroll-reveal" data-reveal-effect="rise">[照片档案介绍文字待提供]</p></div>
-    <div class="archive-controls"><div class="archive-filters" aria-label="按年份筛选"><button class="archive-all" data-year="" type="button" aria-pressed="true">全部 / <span data-archive-count>00</span></button></div><span class="archive-controls-note">空片框演示 · 没有加入照片</span></div>
+    <div class="archive-controls"><div class="archive-filters" aria-label="按年份筛选"><button class="archive-all" data-year="" type="button" aria-pressed="true">全部 / <span data-archive-count>00</span></button></div></div>
     <section class="archive-stage" id="archive-stage" aria-label="可旋转的 3D 照片穹顶">
       <div class="dome-turn"><div class="dome-scene" tabindex="0" aria-label="左右拖动或用方向键旋转穹顶"><div class="dome-sphere"></div></div></div>
       <div class="dome-vignette" aria-hidden="true"></div>
-      <div class="dome-caption"><span>档案 / 球面索引</span><span>滚动展开 · 拖动探索</span></div>
       <div class="dome-buttons"><button type="button" data-dome-turn="1" aria-label="向左旋转">←</button><button type="button" data-dome-turn="-1" aria-label="向右旋转">→</button></div>
     </section>
     <dialog id="archive-viewer" class="archive-viewer" aria-label="档案照片灯箱"><div class="archive-viewer-panel">
@@ -166,15 +157,14 @@
       <section id="ten-years" class="ending dark" data-nav-theme-target="dark" aria-labelledby="ending-heading" data-gl="ending">
         <div class="ending-heading"><h2 id="ending-heading" class="chapter-heading" data-scroll-float="blur" data-sticky-hero="target">Ten<br><em>Years.</em></h2></div>
         <div class="ending-layout">
-          <div class="photo-slot ending-photo" data-photo="ending" data-otot-bottom><span class="slot-label"><span class="slot-number">10</span>十周年真实照片待加入</span></div>
+          <div class="photo-slot ending-photo" data-photo="ending" data-otot-bottom><span class="slot-label"><span class="slot-number">10</span></span></div>
           <div class="letter"><h3 class="letter-title" data-ending-title data-type="fold-text">[结尾标题]</h3><p class="letter-copy" data-ending-letter data-type="scroll-reveal">[纪念文字或信件待提供]</p><div class="letter-rule" aria-hidden="true"></div></div>
         </div>
         <section class="anniversary-gallery" id="anniversary-gallery" aria-labelledby="anniversary-heading" data-flex-gallery>
-          <div class="anniversary-top"><h3 id="anniversary-heading">十周年纪念画廊</h3><span data-flex-note>空片框演示 · 等待选片</span></div>
+          <div class="anniversary-top"><h3 id="anniversary-heading">十周年纪念画廊</h3></div>
           <div class="flex-surface" tabindex="0" aria-label="横向拖动或使用方向键浏览纪念画廊"><canvas aria-hidden="true"></canvas><div class="flex-static" aria-hidden="true"></div></div>
           <div class="anniversary-controls"><span data-flex-caption></span><span data-flex-position aria-live="polite">01 / 05</span><div><button type="button" class="flex-autoplay" data-flex-play aria-label="暂停自动轮播">暂停</button><button type="button" data-flex-step="-1" aria-label="上一帧">←</button><button type="button" data-flex-step="1" aria-label="下一帧">→</button></div></div>
         </section>
-        <div class="ending-bottom"><span>BEIBEI / 十周年纪念</span><span>贝贝 · 十周年</span></div>
       </section>
     </main>
     <footer class="site-footer dark"><span>贝贝</span><a href="#opening">BACK TO THE BEGINNING <span aria-hidden="true">↑</span></a></footer>

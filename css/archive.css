@@ -56,4 +56,5 @@ body[data-page="archive"] { background: var(--brown); color: var(--ivory); }
   .archive-arc:nth-child(2) { width: 170%; }
   .archive-stage-corner { font-size: 8px; left: 16px; right: 16px; gap: 20px; }
   .archive-controls-note { font-size: 9px; }
+  .archive-filters button { min-height: 44px; }
 }

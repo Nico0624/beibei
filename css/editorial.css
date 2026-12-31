@@ -7,6 +7,10 @@ body[data-page='menu'] { background-image:none; }
 @media (max-width:530px){.menu-item{--menu-shift:9px;}}
 body[data-page='home'] .opening,body[data-page='home'] .stories,body[data-page='home'] .day,body[data-page='home'] .growing,body[data-page='home'] .chapter-divider { background:transparent; }
 .opening-sticky { background:transparent; }
+/* The header is transparent now, so it flips to ivory icons as soon as the opening backdrop darkens past mid-tone. */
+.nav-tone-marker { position:absolute; left:0; right:0; height:0; pointer-events:none; }
+.opening .nav-tone-marker { top:32svh; }
+.growing .nav-tone-marker { top:calc(100% - 27vh + var(--header-height) / 2); }
 .opening-frame { background:transparent; background-image:none; }
 html[data-motion='reduced'] .opening-frame { background-image:none; }
 /* Beibei's own sheet keeps the landing paper colour while the page around it darkens with scroll. */
@@ -152,7 +156,7 @@ html[data-motion='reduced'] .menu-item { opacity:1; transform:none; }
  .day-photo { aspect-ratio:4/3; }
  .day-timeline { margin-top:clamp(8px, 1.6svh, 16px); }
  .time-button { min-height:clamp(46px, 7.2svh, 60px); font-size:10px; }
- .time-button small { margin-top:6px; font-size:9px; }
+ .time-button small { margin-top:6px; font-size:10px; }
  /* 照片档案：整屏面板，穹顶舞台吃掉剩余高度。 */
  .archive-chapter { display:flex; flex-direction:column; min-height:100svh; padding:calc(var(--header-height) + 18px) var(--gutter) max(16px, env(safe-area-inset-bottom, 0px)); }
  .archive-chapter .archive-heading-row { margin:0 0 14px; gap:10px; }

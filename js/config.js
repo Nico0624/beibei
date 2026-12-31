@@ -4,17 +4,15 @@ window.BEIBEI = {
   features: { music: true, storyLikes: true, petCounter: false, guestbook: false, cloud: false },
   audio: { src: null, volume: 0.35 },
   opening: { bodyLayer: 'assets/cutouts/beibei-opening.webp' },
-  /* ID badge page right after the opening: right-hand copy + facts (edit freely). */
+  /* ID badge page right after the opening: the facts are printed on the back of the card. */
   badge: {
-    intro: '贝贝，一只黑白边境牧羊犬。这是她在网站里的身份工牌。',
     fields: [
       { label: '姓名 / NAME', value: '贝贝' },
       { label: '品种 / BREED', value: '黑白边境牧羊犬' },
       { label: '身份 / ROLE', value: '家庭成员' },
       { label: '出生 / BORN', value: '2017-01-17' },
       { label: '编号 / NO.', value: '001' }
-    ],
-    hint: '拖动工牌可摆动 · 点击翻面'
+    ]
   },
   menu: { photo: null },
   growth: {

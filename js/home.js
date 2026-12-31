@@ -23,11 +23,11 @@
     const matBox = mat?.querySelector('i');
     const paper = document.querySelector('[data-opening-paper]');
     const bottomBar = frame?.querySelector('.hero-bottom');
-    if (window.gsap) gsap.set([frame, depth, mat, matBox, paper, bottomBar].filter(Boolean), { clearProps: 'transform,clipPath,opacity,top,right,bottom,left,borderRadius,transformOrigin,scale' });
-    if (app.reduced || !window.gsap || !window.ScrollTrigger) { window.ScrollTrigger?.refresh(); return; }
+    if (window.gsap) gsap.set([frame, depth, mat, matBox, paper, bottomBar].filter(Boolean), { clearProps: 'transform,clipPath,opacity,top,right,bottom,left,borderRadius,transformOrigin,scale,xPercent,yPercent,x,y' });
     const compact = innerWidth <= 700;
     /* The sheet shrinks to a centred picture frame (not full screen) and Beibei's head is centred inside it.
-       The cutout's face sits above the square's geometric centre, so the target shifts down by the same amount. */
+       The cutout's face sits above the square's geometric centre, so the target shifts down by the same amount.
+       Horizontal centring is owned by GSAP (xPercent: -50), not CSS translate, so the browser can never drop it. */
     const inset = compact ? { x: 6, y: 18, round: 10 } : { x: 21, y: 11, round: 12 };
     const HEAD_CENTER = .45;
     const clip = `inset(${inset.y}% ${inset.x}% ${inset.y}% ${inset.x}% round ${inset.round}px)`;
@@ -43,6 +43,8 @@
     };
     const fromLeft = () => (frame.clientWidth || innerWidth) * (compact ? .5 : .605);
     const fromBottom = () => (frame.clientHeight || innerHeight) * (compact ? .015 : .008);
+    if (depth && window.gsap) gsap.set(depth, { xPercent: -50, left: fromLeft, bottom: fromBottom });
+    if (app.reduced || !window.gsap || !window.ScrollTrigger) { window.ScrollTrigger?.refresh(); return; }
     scrollTween = gsap.timeline({
       scrollTrigger: { trigger: '#opening', start: 'top top+=30', end: 'bottom bottom', scrub: .48, invalidateOnRefresh: true }
     });
@@ -149,7 +151,7 @@
     const article = document.createElement('article');
     article.className = 'story';
     article.id = 'story-' + story.id;
-    article.innerHTML = '<div class="story-text"><p class="story-date"></p><h3 class="story-title"></h3><p class="story-body"></p><div class="story-like-group"><button data-story-like type="button" aria-label="点赞" disabled></button><span class="story-like-note">仅此浏览器</span></div></div><div class="photo-slot story-photo"><span class="slot-label"><span class="slot-number"></span>故事真实照片待加入</span></div>';
+    article.innerHTML = '<div class="story-text"><p class="story-date"></p><h3 class="story-title"></h3><p class="story-body"></p><div class="story-like-group"><button data-story-like type="button" aria-label="点赞" disabled></button></div></div><div class="photo-slot story-photo"><span class="slot-label"><span class="slot-number"></span></span></div>';
     article.querySelector('.story-date').textContent = story.date;
     article.querySelector('.story-title').textContent = story.title;
     article.querySelector('.story-body').textContent = story.body;
